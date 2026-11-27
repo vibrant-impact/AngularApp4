@@ -1,6 +1,6 @@
 # Syzygy — Astrological Transit & Cosmic Alignment Planner
 
-**Live Deployment:** [https://angular-app4-syzygy.vercel.app](https://angular-app4-syzygy.vercel.app) *(replace with your exact Vercel URL after deploying)*  
+**Live Deployment:** [https://angular-app4.vercel.app](https://angular-app4.vercel.app/)
 **Repository:** [https://github.com/vibrant-impact/AngularApp4](https://github.com/vibrant-impact/AngularApp4)  
 **Author:** Stephanie Otteson ([Vibrant Impact](https://stephanieotteson.com))
 
