@@ -16,6 +16,7 @@ import { EventService } from '../../services/event.service';
 import { EventFormComponent } from '../../components/event-form/event-form.component';
 import { EventDetailsComponent } from '../event-details/event-details.component';
 import { BiWheelChartComponent } from '../../components/bi-wheel-chart/bi-wheel-chart.component';
+import { ZodiacDegreePipe } from '../../pipes/zodiac-degree.pipe';
 
 export interface CalendarCell {
   date: string;

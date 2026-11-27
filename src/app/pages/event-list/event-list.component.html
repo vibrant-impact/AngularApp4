@@ -262,40 +262,52 @@
 
     <!-- Right Column: Reactive Form OR Template-Driven RSVP Form OR Live Bi-Wheel Compass -->
     <aside class="inspector-column">
-      @if (isCreatingNewEvent()) {
-        <div class="panel-box">
-          <h2>Schedule Custom Cosmic Alignment</h2>
-          <p class="panel-subtitle">Reactive Form with Async Title &amp; Date-Range Validation</p>
+    @if (isCreatingNewEvent()) {
+      <div class="panel-box">
+        <h2>Schedule Custom Cosmic Alignment</h2>
+        <p class="panel-subtitle">Reactive Form with Async Title &amp; Date-Range Validation</p>
+        @defer {
           <app-event-form
             (alignmentCreated)="handleAlignmentCreated($event)"
             (cancelled)="isCreatingNewEvent.set(false)"
           />
+        } @placeholder {
+          <p class="panel-subtitle">Loading alignment form...</p>
+        }
+      </div>
+    } @else {
+      @if (selectedEvent(); as activeEvent) {
+        <div class="selected-inspector-wrap">
+          <div class="inspector-topbar">
+            <button mat-button type="button" (click)="selectedEventId.set(null)">
+              ← Back to Live Bi-Wheel
+            </button>
+          </div>
+          @defer {
+            <app-event-details [event]="activeEvent" />
+          } @placeholder {
+            <p class="panel-subtitle">Loading ritual inspector...</p>
+          }
         </div>
       } @else {
-        @if (selectedEvent(); as activeEvent) {
-          <div class="selected-inspector-wrap">
-            <div class="inspector-topbar">
-              <button mat-button type="button" (click)="selectedEventId.set(null)">
-                ← Back to Live Bi-Wheel
-              </button>
-            </div>
-            <app-event-details [event]="activeEvent" />
-          </div>
-        } @else {
-          <div class="panel-box">
-            <h2>Live Bi-Wheel Compass</h2>
-            <p class="panel-subtitle">
-              Natal placements vs. sky transits on <span class="mono-text">{{ selectedDate() }}</span>
-            </p>
+        <div class="panel-box">
+          <h2>Live Bi-Wheel Compass</h2>
+          <p class="panel-subtitle">
+            Natal placements vs. sky transits on <span class="mono-text">{{ selectedDate() }}</span>
+          </p>
+          @defer (on idle) {
             <app-bi-wheel-chart
               [natalChart]="eventService.natalChart()"
               [selectedDate]="selectedDate()"
               [focusedPlanet]="focusedPlanet()"
               (planetSelected)="focusedPlanet.set($event)"
             />
-          </div>
-        }
+          } @placeholder {
+            <p class="panel-subtitle">Initializing SVG ephemeris wheel...</p>
+          }
+        </div>
       }
+    }
     </aside>
   </div>
 </div>

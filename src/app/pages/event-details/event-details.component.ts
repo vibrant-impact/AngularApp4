@@ -16,6 +16,7 @@ import { HOUSE_THEMES, PLANET_GLYPHS, ZODIAC_GLYPHS } from '../../data/astrology
 import { formatDegree } from '../../engine/ephemeris.engine';
 import { EventService } from '../../services/event.service';
 import { ErrorDialogComponent } from '../../components/error-dialog/error-dialog.component';
+import { ZodiacDegreePipe } from '../../pipes/zodiac-degree.pipe';
 
 /**
  * Transit detail inspector featuring a Template-Driven Form (NgForm)
